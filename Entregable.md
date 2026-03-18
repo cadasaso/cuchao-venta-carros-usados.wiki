@@ -14,25 +14,12 @@ En nuestro sistema, el usuario podrá conocer más a fondo las características 
 
 Este sistema traerá beneficios tanto para los clientes como para la empresa, ya que permitirá una mejor organización de la información, hará más fácil la búsqueda de vehículos y brindará mayor confianza durante el proceso de compra. Finalmente, este proyecto busca que CUCHAO sea reconocida como una empresa confiable y comprometida con ofrecer un buen servicio en la venta de carros usados.
 
-## 3. Diagrama de clases
-El sistema cuenta con un diagrama de clases en el que se representan las entidades principales del proyecto, entre ellas:
-- Cliente
-- Vendedor
-- Carro
-- Venta
+
+## 3. Diagrama de clase y flujo
 
 Este diagrama permite visualizar la estructura principal del sistema y la relación entre sus componentes.
 
 ## 4. Diagrama de arquitectura MVT
 El proyecto cuenta con un diagrama de arquitectura MVT enfocado en la relación entre el cliente y el servidor en Django.
-
-En este diagrama se representan:
-- Cliente
-- Servidor Django
-- URLs
-- Views
-- Models
-- Templates
-- Base de datos
 
 La arquitectura muestra cómo el cliente realiza una solicitud al servidor, cómo esta es procesada por las vistas y modelos, y cómo finalmente la información es presentada al usuario mediante los templates.
