@@ -5,6 +5,8 @@ En esta página se presentan los elementos principales del entregable inicial de
 ## 1. Logo del proyecto
 El proyecto cuenta con un logo representativo de la empresa **CUCHAO**, orientada a la venta de carros usados.
 
+<img width="921" height="601" alt="image" src="https://github.com/user-attachments/assets/a73195ae-fdf2-415e-826e-d0c01181605c" />
+
 ## 2. Modelo verbal
 CUCHAO es una empresa dedicada a la venta de carros usados, buscando siempre ayudar al cliente a encontrar el carro que desea al mejor precio. Nuestra idea es que los clientes puedan hallar su vehículo ideal sin pasar por tantos problemas, como inconvenientes con el papeleo, con la transferencia o con la confiabilidad del carro.
 
@@ -19,7 +21,14 @@ Este sistema traerá beneficios tanto para los clientes como para la empresa, ya
 
 Este diagrama permite visualizar la estructura principal del sistema y la relación entre sus componentes.
 
+![WhatsApp Image 2026-02-08 at 6 31 31 PM](https://github.com/user-attachments/assets/9aa75388-97b5-4918-b331-927a269850c7)
+
+![WhatsApp Image 2026-02-03 at 11 19 50 AM(1)](https://github.com/user-attachments/assets/314e29c4-6132-4f9a-b39d-ae6a2d8642da)
+
 ## 4. Diagrama de arquitectura MVT
 El proyecto cuenta con un diagrama de arquitectura MVT enfocado en la relación entre el cliente y el servidor en Django.
+
+<img width="2211" height="2181" alt="modelo MVT del trabajo drawio(1)" src="https://github.com/user-attachments/assets/3d0cd99e-7e76-44f9-9cd7-1198335e30ee" />
+
 
 La arquitectura muestra cómo el cliente realiza una solicitud al servidor, cómo esta es procesada por las vistas y modelos, y cómo finalmente la información es presentada al usuario mediante los templates.
