@@ -18,5 +18,10 @@ Aquí se mostrará la sección en la que el usuario podrá visualizar los carros
 Aquí se mostrará la sección administrativa del sistema, en la que se gestionarán vehículos, clientes, vendedores y ventas.
 <img width="1920" height="1032" alt="image" src="https://github.com/user-attachments/assets/a13f5cf4-b668-4f28-90da-bc8495941b1e" />
 
+### 4. Compras
+Quí se mostrará cómo el usuario puede realizar una compra, recibiendo así un comprobante sobre la cancelación del producto con su respectivo método de pago (en estos momentos disponible pse y efectivo)
+<img width="1920" height="1032" alt="image" src="https://github.com/user-attachments/assets/794290cf-06a1-4361-b98e-2e7935fd723a" />
+
+
 ## Nota
 Los pantallazos serán agregados una vez estas secciones estén implementadas y visibles en la aplicación.
