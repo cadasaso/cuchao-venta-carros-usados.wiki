@@ -16,7 +16,7 @@ Aquí se mostrará la sección en la que el usuario podrá visualizar los carros
 
 ### 3. Panel de administración
 Aquí se mostrará la sección administrativa del sistema, en la que se gestionarán vehículos, clientes, vendedores y ventas.
-<img width="1920" height="1032" alt="image" src="https://github.com/user-attachments/assets/9ed2d249-2cee-44dd-b755-a9d5b1070ea0" />
+<img width="1920" height="1032" alt="image" src="https://github.com/user-attachments/assets/a13f5cf4-b668-4f28-90da-bc8495941b1e" />
 
 ## Nota
 Los pantallazos serán agregados una vez estas secciones estén implementadas y visibles en la aplicación.
