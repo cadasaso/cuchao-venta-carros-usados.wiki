@@ -4,14 +4,19 @@ En esta página se incluirán capturas de pantalla de las secciones más importa
 
 ## Secciones principales a documentar
 
-### 1. Página principal
-Aquí se mostrará la vista inicial del sistema, donde el usuario podrá ingresar y conocer la plataforma.
-
-### 2. Catálogo de vehículos
+### 1. Catálogo de vehículos
 Aquí se mostrará la sección en la que el usuario podrá visualizar los carros disponibles, sus características y aplicar filtros de búsqueda.
+<img width="1920" height="1032" alt="image" src="https://github.com/user-attachments/assets/4c614924-8124-4c27-a401-5d0cde9a0d98" />
+
+### 2. Login y register
+Aquí se mostrará la vista inicial del sistema, donde el usuario podrá ingresar y conocer la plataforma.
+Aquí se mostrará la sección en la que el usuario podrá visualizar los carros disponibles, sus características y aplicar filtros de búsqueda.
+<img width="1920" height="1032" alt="image" src="https://github.com/user-attachments/assets/b5f344ad-4fec-4828-bd93-9e6497b6a2e5" />
+<img width="1920" height="1032" alt="image" src="https://github.com/user-attachments/assets/5dfc2d4c-b771-4995-a57c-6c5a95d347d6" />
 
 ### 3. Panel de administración
 Aquí se mostrará la sección administrativa del sistema, en la que se gestionarán vehículos, clientes, vendedores y ventas.
+<img width="1920" height="1032" alt="image" src="https://github.com/user-attachments/assets/9ed2d249-2cee-44dd-b755-a9d5b1070ea0" />
 
 ## Nota
 Los pantallazos serán agregados una vez estas secciones estén implementadas y visibles en la aplicación.
