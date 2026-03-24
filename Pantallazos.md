@@ -6,7 +6,7 @@ En esta página se incluirán capturas de pantalla de las secciones más importa
 
 ### 1. Catálogo de vehículos
 Aquí se mostrará la sección en la que el usuario podrá visualizar los carros disponibles, sus características y aplicar filtros de búsqueda.
-<img width="1920" height="1032" alt="image" src="https://github.com/user-attachments/assets/4c614924-8124-4c27-a401-5d0cde9a0d98" />
+<img width="1920" height="1032" alt="image" src="https://github.com/user-attachments/assets/49377126-d5d2-4260-bf04-8bf95df3fd6f" />
 
 ### 2. Login y register
 Aquí se mostrará la vista inicial del sistema, donde el usuario podrá ingresar y conocer la plataforma.
