@@ -21,6 +21,8 @@ Aquí se mostrará la sección administrativa del sistema, en la que se gestiona
 ### 4. Compras
 Quí se mostrará cómo el usuario puede realizar una compra, recibiendo así un comprobante sobre la cancelación del producto con su respectivo método de pago (en estos momentos disponible pse y efectivo)
 <img width="1920" height="1032" alt="image" src="https://github.com/user-attachments/assets/794290cf-06a1-4361-b98e-2e7935fd723a" />
+<img width="1920" height="1032" alt="image" src="https://github.com/user-attachments/assets/d7fa6056-9910-4c3e-bb78-df14e2660a59" />
+
 
 
 ## Nota
