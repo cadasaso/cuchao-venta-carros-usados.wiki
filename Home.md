@@ -16,8 +16,8 @@ CUCHAO es un sistema web desarrollado para facilitar la búsqueda, consulta y po
 - [Reglas-de-programación](../../wiki/Reglas-de-programación)
 - [Funcionalidades-interesantes](../../wiki/Funcionalidades-interesantes)
 - [Pantallazos](../../wiki/Pantallazos)
-* [Entregable 2](Entregable#entregable-2)
-* [Usabilidad](Usabilidad)
+- [Entregable 2](Entregable#entregable-2)
+- [Usabilidad](Usabilidad)
 
 ## Repositorio
 [Repositorio de GitHub](https://github.com/cadasaso/cuchao-venta-carros-usados.git)
