@@ -32,3 +32,98 @@ El proyecto cuenta con un diagrama de arquitectura MVT enfocado en la relación 
 
 
 La arquitectura muestra cómo el cliente realiza una solicitud al servidor, cómo esta es procesada por las vistas y modelos, y cómo finalmente la información es presentada al usuario mediante los templates.
+
+
+# Entregable 2
+
+## Arquitectura MVC/MVT + Servicios + DI + Docker
+
+Para la segunda entrega se realizaron correcciones del feedback anterior y se implementaron nuevos elementos solicitados: capa de servicios, inversión de dependencias, pruebas unitarias, API JSON propia, consumo de API externa, consumo preparado del servicio del equipo anterior, internacionalización y ejecución con Docker.
+
+## Correcciones del feedback anterior
+
+- Se movieron `SECRET_KEY`, `DEBUG` y `ALLOWED_HOSTS` a variables de entorno.
+- Se creó `.env.example`.
+- Se protegió `.env` desde `.gitignore`.
+- Se agregó validación de precio positivo en el modelo `Carro`.
+- Se cambió `Compra.carro` a `on_delete=PROTECT` para proteger el historial de compras.
+- Se agregó validación para impedir que un usuario compre su propio carro.
+- Se creó una capa de servicios para mover lógica de negocio fuera de las vistas.
+- El flujo de compra usa `transaction.atomic`.
+- El flujo de compra usa `select_for_update()` para evitar compras simultáneas del mismo carro.
+- Se agregaron pruebas unitarias del flujo de compra.
+
+## Servicios implementados
+
+### VentaService
+
+Archivo:
+
+`carros/services.py`
+
+Responsabilidad:
+
+Procesar la compra de un carro, validar reglas de negocio, manejar la transacción, marcar el carro como vendido y crear la compra.
+
+### AliadosService
+
+Archivo:
+
+`carros/external_services.py`
+
+Responsabilidad:
+
+Consumir el servicio JSON del equipo anterior usando la variable de entorno `PREVIOUS_TEAM_API_URL`.
+
+Ruta:
+
+`/aliados/`
+
+### ClimaService
+
+Archivo:
+
+`carros/external_services.py`
+
+Responsabilidad:
+
+Consumir una API externa pública para mostrar el clima actual de Medellín.
+
+Ruta:
+
+`/clima/`
+
+## Inversión de dependencias
+
+Se implementó una abstracción para pagos:
+
+- `PaymentProcessor`
+- `CashPaymentProcessor`
+- `PSEPaymentProcessor`
+- `PaymentProcessorFactory`
+
+Archivos:
+
+- `carros/payment/base.py`
+- `carros/payment/cash.py`
+- `carros/payment/pse.py`
+- `carros/payment/factory.py`
+
+La vista no instancia directamente los métodos de pago. El servicio utiliza una factory para obtener el procesador correspondiente.
+
+## API JSON propia
+
+Ruta:
+
+`/api/carros-disponibles/`
+
+Descripción:
+
+Expone en formato JSON los carros disponibles para que el equipo siguiente pueda consumirlos.
+
+Ejemplo de respuesta:
+
+```json
+{
+  "carros": []
+}
