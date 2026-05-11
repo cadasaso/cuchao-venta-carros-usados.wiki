@@ -23,6 +23,100 @@ Quí se mostrará cómo el usuario puede realizar una compra, recibiendo así un
 <img width="1920" height="1032" alt="image" src="https://github.com/user-attachments/assets/794290cf-06a1-4361-b98e-2e7935fd723a" />
 <img width="1920" height="1032" alt="image" src="https://github.com/user-attachments/assets/d7fa6056-9910-4c3e-bb78-df14e2660a59" />
 
+---
+
+# Pantallazos - Entrega 2
+
+En esta sección se documentan las nuevas vistas y funcionalidades implementadas para el Entregable 2: servicios, API JSON, consumo de API externa, consumo del servicio del equipo anterior, internacionalización y pruebas.
+
+## 1. Página principal / Catálogo actualizado
+
+Ruta:
+
+`/`
+
+Descripción:
+
+La ruta principal muestra el catálogo de carros usados. Desde esta vista el usuario puede explorar vehículos, aplicar filtros y acceder a las funcionalidades principales del sistema.
+
+Evidencia:
+
+[Agregar pantallazo de la página principal actualizada]
+
+---
+
+## 2. API JSON propia de carros disponibles
+
+Ruta:
+
+`/api/carros-disponibles/`
+
+Descripción:
+
+Endpoint JSON creado para que el equipo siguiente pueda consumir la información de los carros disponibles publicados en CUCHAO.
+
+Evidencia esperada:
+
+Pantallazo del navegador mostrando la respuesta JSON.
+
+[Agregar pantallazo de `/api/carros-disponibles/`]
+
+---
+
+## 3. Vista de productos aliados
+
+Ruta:
+
+`/aliados/`
+
+Descripción:
+
+Vista preparada para consumir el servicio JSON del equipo anterior mediante la variable de entorno `PREVIOUS_TEAM_API_URL`.
+
+Nota:
+
+Mientras no se tenga configurada la URL real del equipo anterior, la vista muestra un mensaje amigable indicando que no hay productos aliados disponibles.
+
+Evidencia:
+
+[Agregar pantallazo de `/aliados/`]
+
+---
+
+## 4. Vista de clima
+
+Ruta:
+
+`/clima/`
+
+Descripción:
+
+Vista que consume una API externa pública para mostrar el clima actual de Medellín.
+
+Evidencia:
+
+[Agregar pantallazo de `/clima/`]
+
+---
+
+## 5. Selector de idioma
+
+Descripción:
+
+La aplicación incluye soporte básico para dos idiomas: español e inglés. El selector de idioma permite cambiar el idioma visible de la interfaz.
+
+Evidencia:
+
+[Agregar pantallazo del selector de idioma en la barra de navegación o footer]
+
+---
+
+## 6. Pruebas unitarias
+
+Comando usado:
+
+```bash
+docker compose exec web python manage.py test
 
 
 ## Nota
