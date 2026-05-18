@@ -34,82 +34,92 @@ El proyecto cuenta con un diagrama de arquitectura MVT enfocado en la relación 
 La arquitectura muestra cómo el cliente realiza una solicitud al servidor, cómo esta es procesada por las vistas y modelos, y cómo finalmente la información es presentada al usuario mediante los templates.
 
 
-# Entregable 2
+# Entregable 2 - Arquitectura MVC + Servicios + DI + Docker
 
-## Arquitectura MVC/MVT + Servicios + DI + Docker
+## Estado general
 
-Para la segunda entrega se corrigieron observaciones del feedback anterior y se agregaron nuevos elementos técnicos: capa de servicios, inversión de dependencias, pruebas unitarias, API JSON propia, consumo de API externa, consumo preparado del servicio del equipo anterior, internacionalización y ejecución con Docker.
+CUCHAO es una aplicación Django para la venta de carros usados. El sistema cuenta con catálogo, login, administración, favoritos, comparador, chat, ofertas, notificaciones, compras simuladas, dashboard de vendedor, internacionalización ES/EN, Docker, PostgreSQL, pruebas unitarias, API propia, consumo de API aliada, API externa con Cohere e inversión de dependencias en la capa de servicios.
 
-## Correcciones del feedback anterior
+## Requisitos de la Entrega 2
 
-- `SECRET_KEY`, `DEBUG` y `ALLOWED_HOSTS` se movieron a variables de entorno.
-- Se creó `.env.example`.
-- Se protegió `.env` desde `.gitignore`.
-- Se agregó validación de precio positivo en `Carro`.
-- Se cambió `Compra.carro` a `on_delete=PROTECT`.
-- Se validó que un usuario no pueda comprar su propio carro.
-- Se creó `VentaService` para mover lógica de negocio fuera de las vistas.
-- El flujo de compra usa `transaction.atomic`.
-- El flujo de compra usa `select_for_update()`.
-- Se agregaron pruebas unitarias.
+| Requisito | Estado | Evidencia |
+|---|---|---|
+| Correcciones de Entrega 1 | Completado | Proyecto actualizado con funcionalidades principales |
+| Diagrama de clases actualizado | En proceso | [diagrama en proceso] |
+| Diagrama de arquitectura actualizado | En proceso | [diagrama en proceso] |
+| Dos idiomas ES/EN | Completado | Selector de idioma y archivos de traducción |
+| Pruebas unitarias | Completado | `carros/tests.py` |
+| Servicio JSON propio | Completado | `/api/carros-disponibles/` |
+| Consumo servicio equipo anterior | Completado | `/productos-aliados/` y `PREVIOUS_TEAM_API_URL` |
+| Consumo API externa | Completado | Cohere API para generar descripciones |
+| Inversión de dependencias | Completado | Servicios de pago con interfaz y clases concretas |
+| Docker | Completado | `Dockerfile` y `docker-compose.yml` |
+| GitHub Projects | Completado | Project Backlog del repositorio |
+| Usabilidad | Completado | Página Usabilidad e issues de validación |
+
+## Diagrama de clases actualizado
+
+[diagrama en proceso]
+
+## Diagrama de arquitectura actualizado
+
+[diagrama en proceso]
 
 ## Servicios implementados
 
-- `VentaService`: procesa compras.
-- `AliadosService`: consume el servicio del equipo anterior.
-- `ClimaService`: consume una API externa de clima.
-
-## Inversión de dependencias
-
-Se implementó una abstracción de pagos con:
-
-- `PaymentProcessor`
-- `CashPaymentProcessor`
-- `PSEPaymentProcessor`
-- `PaymentProcessorFactory`
-
-## API JSON propia
+### Servicio JSON propio
 
 Ruta:
 
 `/api/carros-disponibles/`
 
-Esta ruta expone los carros disponibles para que otro equipo pueda consumirlos.
+Este servicio expone información de los carros disponibles para que otro equipo pueda consumir datos de CUCHAO en formato JSON.
 
-## Consumo del equipo anterior
+### Consumo del servicio del equipo anterior
 
 Ruta:
 
-`/aliados/`
+`/productos-aliados/`
 
-Variable usada:
+Esta vista consume información del servicio del equipo anterior mediante la variable de entorno:
 
 `PREVIOUS_TEAM_API_URL`
 
-## API externa
+### API externa
 
-Ruta:
+El sistema consume Cohere API para apoyar la generación de descripciones de vehículos.
 
-`/clima/`
+## Inversión de dependencias
 
-Consume una API externa pública para mostrar el clima de Medellín.
+La inversión de dependencias se implementa en la capa de servicios de pago.
+
+Elementos principales:
+
+- Interfaz/base: `PaymentProcessor`
+- Clases concretas: procesadores de pago como efectivo, PSE, tarjeta y financiamiento.
+- Servicio principal: capa de servicios usada por las vistas para evitar acoplar la lógica de negocio directamente al controlador.
+
+## Pruebas unitarias
+
+El proyecto incluye pruebas unitarias en:
+
+`carros/tests.py`
+
+Estas pruebas validan funcionalidades principales del sistema y elementos agregados para la Entrega 2.
 
 ## Internacionalización
 
-La aplicación tiene soporte para:
+El proyecto cuenta con soporte para dos idiomas:
 
 - Español
 - Inglés
 
-## Pruebas
+La aplicación usa archivos de traducción y selector de idioma para permitir el cambio entre ES/EN.
 
-Resultado actual:
+## Comandos de validación
 
-`Ran 10 tests - OK`
-
-## Pendientes manuales
-
-- Configurar la URL real del equipo anterior.
-- Desplegar en GCP.
-- Verificar commits de todos los integrantes.
-- Compartir link del repo y de la instancia con el docente.
+```bash
+docker compose up --build
+docker compose exec web python manage.py check
+docker compose exec web python manage.py test
+docker compose exec web python manage.py makemigrations --check --dry-run
