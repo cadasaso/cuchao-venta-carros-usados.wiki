@@ -34,34 +34,51 @@ El proyecto cuenta con un diagrama de arquitectura MVT enfocado en la relación 
 La arquitectura muestra cómo el cliente realiza una solicitud al servidor, cómo esta es procesada por las vistas y modelos, y cómo finalmente la información es presentada al usuario mediante los templates.
 
 
-# Entregable 2 - Arquitectura MVC + Servicios + DI + Docker
+# Entregable 2 - Arquitectura MVC/MVT + Servicios + DI + Docker
 
-## Estado general
+## Estado general de la entrega
 
-CUCHAO es una aplicación Django para la venta de carros usados. El sistema cuenta con catálogo, login, administración, favoritos, comparador, chat, ofertas, notificaciones, compras simuladas, dashboard de vendedor, internacionalización ES/EN, Docker, PostgreSQL, pruebas unitarias, API propia, consumo de API aliada, API externa con Cohere e inversión de dependencias en la capa de servicios.
+Para la segunda entrega, el proyecto CUCHAO fue ampliado con nuevos elementos técnicos y de documentación. La aplicación cuenta con catálogo de vehículos, autenticación de usuarios, sección administrativa, compras simuladas, capa de servicios, inversión de dependencias, internacionalización, pruebas unitarias, consumo de servicios externos y ejecución con Docker.
 
 ## Requisitos de la Entrega 2
 
 | Requisito | Estado | Evidencia |
 |---|---|---|
-| Correcciones de Entrega 1 | Completado | Proyecto actualizado con funcionalidades principales |
+| Correcciones de la Entrega 1 | Completado | Se ajustó el proyecto con base en las observaciones recibidas |
 | Diagrama de clases actualizado | En proceso | [diagrama en proceso] |
 | Diagrama de arquitectura actualizado | En proceso | [diagrama en proceso] |
-| Dos idiomas ES/EN | Completado | Selector de idioma y archivos de traducción |
-| Pruebas unitarias | Completado | `carros/tests.py` |
-| Servicio JSON propio | Completado | `/api/carros-disponibles/` |
-| Consumo servicio equipo anterior | Completado | `/productos-aliados/` y `PREVIOUS_TEAM_API_URL` |
-| Consumo API externa | Completado | Cohere API para generar descripciones |
-| Inversión de dependencias | Completado | Servicios de pago con interfaz y clases concretas |
+| Dos idiomas ES/EN | Completado | Selector de idioma y archivos de internacionalización |
+| Pruebas unitarias | Completado | Pruebas en `carros/tests.py` |
+| Servicio JSON propio | Completado | Ruta `/api/carros-disponibles/` |
+| Consumo del servicio del equipo anterior | Completado | Ruta `/aliados/` y variable `PREVIOUS_TEAM_API_URL` |
+| Consumo de API externa | Completado | Ruta `/clima/` |
+| Inversión de dependencias | Completado | Abstracción de métodos de pago |
 | Docker | Completado | `Dockerfile` y `docker-compose.yml` |
-| GitHub Projects | Completado | Project Backlog del repositorio |
-| Usabilidad | Completado | Página Usabilidad e issues de validación |
+| GitHub Projects | Completado | Tareas de entrega y usabilidad gestionadas en el Project |
+| Usabilidad | Completado | Página de Usabilidad y validación de vistas principales |
+| Commits de integrantes | Completado | Evidencia en historial de commits del repositorio |
 
-## Diagrama de clases actualizado
+## Correcciones y mejoras aplicadas
+
+- Configuración sensible separada mediante variables de entorno.
+- Archivo `.env.example` documentado.
+- Protección del archivo `.env` mediante `.gitignore`.
+- Validación de precio positivo en vehículos.
+- Validación para evitar que un usuario compre su propio carro.
+- Uso de capa de servicios para separar lógica de negocio.
+- Uso de transacciones en el flujo de compra.
+- Implementación de pruebas unitarias.
+- Mejoras en navegación, formularios y mensajes visibles para el usuario.
+- Soporte de internacionalización ES/EN.
+- Integración de servicios externos.
+
+## Diagramas actualizados
+
+### Diagrama de clases
 
 [diagrama en proceso]
 
-## Diagrama de arquitectura actualizado
+### Diagrama de arquitectura
 
 [diagrama en proceso]
 
@@ -73,39 +90,39 @@ Ruta:
 
 `/api/carros-disponibles/`
 
-Este servicio expone información de los carros disponibles para que otro equipo pueda consumir datos de CUCHAO en formato JSON.
+Este servicio expone información de los carros disponibles en formato JSON para que otro equipo pueda consumir información de CUCHAO desde su propia aplicación.
 
 ### Consumo del servicio del equipo anterior
 
 Ruta:
 
-`/productos-aliados/`
+`/aliados/`
 
 Esta vista consume información del servicio del equipo anterior mediante la variable de entorno:
 
 `PREVIOUS_TEAM_API_URL`
 
+Si el servicio externo no responde o la URL no está configurada, la aplicación maneja el caso de forma controlada sin romper la navegación del usuario.
+
 ### API externa
 
-El sistema consume Cohere API para apoyar la generación de descripciones de vehículos.
+Ruta:
+
+`/clima/`
+
+Esta vista consume un servicio externo para mostrar información climática, cumpliendo con el requisito de integrar una API de una compañía o servicio externo.
 
 ## Inversión de dependencias
 
-La inversión de dependencias se implementa en la capa de servicios de pago.
+La inversión de dependencias se implementa en la lógica de pagos. La aplicación no depende directamente de una única clase concreta para procesar pagos, sino de una abstracción que permite manejar diferentes métodos.
 
 Elementos principales:
 
 - Interfaz/base: `PaymentProcessor`
-- Clases concretas: procesadores de pago como efectivo, PSE, tarjeta y financiamiento.
-- Servicio principal: capa de servicios usada por las vistas para evitar acoplar la lógica de negocio directamente al controlador.
+- Clases concretas: `CashPaymentProcessor` y `PSEPaymentProcessor`
+- Fábrica: `PaymentProcessorFactory`
 
-## Pruebas unitarias
-
-El proyecto incluye pruebas unitarias en:
-
-`carros/tests.py`
-
-Estas pruebas validan funcionalidades principales del sistema y elementos agregados para la Entrega 2.
+Esto permite agregar nuevos métodos de pago sin modificar directamente toda la lógica principal de compra.
 
 ## Internacionalización
 
@@ -114,7 +131,16 @@ El proyecto cuenta con soporte para dos idiomas:
 - Español
 - Inglés
 
-La aplicación usa archivos de traducción y selector de idioma para permitir el cambio entre ES/EN.
+La interfaz incluye selector de idioma y uso de archivos de traducción para evitar textos quemados en las vistas principales.
+
+## Pruebas unitarias
+
+El proyecto incluye pruebas unitarias para validar funcionalidades principales del sistema, incluyendo flujo de compra, servicios, APIs y validaciones de negocio.
+
+Comando usado:
+
+```bash
+docker compose exec web python manage.py test
 
 ## Comandos de validación
 
