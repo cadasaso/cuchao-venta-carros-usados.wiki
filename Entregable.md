@@ -144,7 +144,6 @@ docker compose exec web python manage.py test
 
 ## Comandos de validación
 
-```bash
 docker compose up --build
 docker compose exec web python manage.py check
 docker compose exec web python manage.py test
