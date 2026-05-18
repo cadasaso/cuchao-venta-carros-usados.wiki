@@ -2,44 +2,37 @@
 
 ## Arquitecto de usabilidad
 
-Responsable: Nombre del integrante encargado
+Responsable: [CARLOS DAVID SANCHEZ SOTO]
 
-## Revisión de usabilidad
+## Revisión realizada
 
-Se revisaron los siguientes aspectos de la aplicación:
+Se revisaron los siguientes aspectos de usabilidad:
 
 - Consistencia visual entre las vistas principales.
-- Uso de la misma barra de navegación.
-- Botones visibles y accesibles.
-- Formularios de login y registro con estructura clara.
-- Páginas nuevas integradas a la navegación: Aliados y Clima.
+- Uso uniforme de colores, fondos y tipografías.
+- Formularios con estructura clara.
+- Mensajes de error y éxito visibles.
+- Navegación principal accesible.
 - Selector de idioma visible.
-- Mensajes amigables cuando no hay productos aliados disponibles.
-- Manejo seguro cuando una API externa no responde.
+- Catálogo principal funcional.
+- Página de productos aliados accesible.
+- Panel de administración disponible.
+- Manejo correcto de estados sin datos.
+- Manejo amigable cuando un servicio externo no responde.
 
-## Vistas revisadas
+## Mejoras implementadas
 
-- `/`
-- `/login/`
-- `/register/`
-- `/aliados/`
-- `/clima/`
-- `/api/carros-disponibles/`
+- Navbar principal organizado.
+- Formularios revisados.
+- Mensajes de validación revisados.
+- Internacionalización ES/EN.
+- Páginas principales documentadas con pantallazos.
+- Issues de usabilidad creados y gestionados en GitHub Projects.
+- Revisión de navegación entre las secciones principales.
 
-## Pendientes de mejora
+## Mejoras opcionales futuras
 
-- Probar en diferentes tamaños de pantalla.
-- Mejorar visualización móvil.
-- Agregar breadcrumbs de navegación.
-- Mejorar mensajes de error en formularios.
-- Agregar más datos ficticios para mostrar mejor el catálogo.
-- Revisar contraste de textos secundarios.
-
-## Tareas de usabilidad para GitHub Projects
-
-- Revisar consistencia visual.
-- Validar formularios.
-- Probar navegación principal.
-- Probar selector de idioma.
-- Probar responsive.
-- Revisar mensajes de error y éxito.
+- Implementar breadcrumbs.
+- Mejorar detalles responsive en algunas vistas.
+- Agregar más datos ficticios para demostración.
+- Seguir refinando la experiencia visual en dispositivos móviles.
