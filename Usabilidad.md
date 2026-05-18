@@ -2,7 +2,7 @@
 
 ## Arquitecto de usabilidad
 
-Responsable: [NOMBRE REAL DEL INTEGRANTE]
+Responsable: [Carlos David Sanchez soto]
 
 ## Objetivo de la revisión
 
