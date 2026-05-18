@@ -76,7 +76,8 @@ Para la segunda entrega, el proyecto CUCHAO fue ampliado con nuevos elementos t√
 
 ### Diagrama de clases
 
-[diagrama en proceso]
+<img width="1849" height="2649" alt="diagrama de clases" src="https://github.com/user-attachments/assets/3a67e0de-9a91-4178-b2ae-09aeb6459906" />
+
 
 ### Diagrama de arquitectura
 
