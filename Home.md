@@ -4,7 +4,7 @@ CUCHAO es una aplicación web desarrollada en Django para la compra y venta de c
 
 ## Integrantes
 
-| Integrante | Rol / Evidencia |
+| Integrante | Rol |
 |---|---|
 | Carlos Sanchez | Integrante del equipo |
 | Julian Osorio Alturo | Integrante del equipo |
@@ -14,9 +14,9 @@ CUCHAO es una aplicación web desarrollada en Django para la compra y venta de c
 
 | Integrante | Usuario GitHub | Evidencia |
 |---|---|---|
-| Carlos Sanchez | cadasaso | Commits en el repositorio |
-| Julian Osorio Alturo | julitZr | Commits en el repositorio |
-| Samuel Lenis Mira | Samuel Lenis Mira / LenisSamuel | Commits en el repositorio |
+| Carlos Sanchez | `cadasaso` | Commits en el repositorio |
+| Julian Osorio Alturo | `julitZr` | Commits en el repositorio |
+| Samuel Lenis Mira | `LenisSamuel` / Samuel Lenis Mira | Commits en el repositorio |
 
 ## Enlaces de la Wiki
 
