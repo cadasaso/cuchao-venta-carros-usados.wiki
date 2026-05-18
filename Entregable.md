@@ -74,14 +74,18 @@ Para la segunda entrega, el proyecto CUCHAO fue ampliado con nuevos elementos t√
 
 ## Diagramas actualizados
 
-### Diagrama de clases
+### Diagrama de clases y flujo
 
 <img width="1849" height="2649" alt="diagrama de clases" src="https://github.com/user-attachments/assets/3a67e0de-9a91-4178-b2ae-09aeb6459906" />
 
 
+<img width="5106" height="2821" alt="diagrama de venta de carros usados(2)" src="https://github.com/user-attachments/assets/cf837ba3-c1f4-4cd1-a213-783c49a82b32" />
+
+
 ### Diagrama de arquitectura
 
-[diagrama en proceso]
+<img width="2901" height="2160" alt="modelo MVT del trabajo final" src="https://github.com/user-attachments/assets/d3fca14b-c7db-4fcc-92a7-a6dde79aec04" />
+
 
 ## Servicios implementados
 
