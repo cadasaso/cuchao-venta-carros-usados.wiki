@@ -1,23 +1,32 @@
-# Wiki - CUCHAO
+# CUCHAO - Venta de carros usados
 
-Bienvenido a la wiki del proyecto **CUCHAO**, una aplicación web orientada a la venta de carros usados.
-
-## Descripción de la aplicación
-CUCHAO es un sistema web desarrollado para facilitar la búsqueda, consulta y posible compra de carros usados, brindando a los usuarios una experiencia más clara, organizada y confiable.
+CUCHAO es una aplicación web desarrollada en Django para la compra y venta de carros usados. El sistema permite registrar usuarios, publicar vehículos, explorar el catálogo, gestionar favoritos, comparar carros, realizar compras simuladas, enviar ofertas, usar chat, recibir notificaciones y administrar la información desde el panel correspondiente.
 
 ## Integrantes
-- Carlos Sanchez
-- Julian Osorio Alturo 
-- Samuel Lenis Mira
 
-## Contenido
-- [Entregable](../../wiki/Entregable)
-- [Guía-de-estilo-de-programación](../../wiki/Guía-de-estilo-de-programación)
-- [Reglas-de-programación](../../wiki/Reglas-de-programación)
-- [Funcionalidades-interesantes](../../wiki/Funcionalidades-interesantes)
-- [Pantallazos](../../wiki/Pantallazos)
-- [Entregable 2](Entregable#entregable-2)
+| Integrante | Rol / Evidencia |
+|---|---|
+| Carlos Sanchez | Integrante del equipo |
+| Julian Osorio Alturo | Integrante del equipo |
+| Samuel Lenis Mira | Integrante del equipo |
+
+## Evidencia de commits
+
+| Integrante | Usuario GitHub | Evidencia |
+|---|---|---|
+| Carlos Sanchez | cadasaso | Commits en el repositorio |
+| Julian Osorio Alturo | julitZr | Commits en el repositorio |
+| Samuel Lenis Mira | Samuel Lenis Mira / LenisSamuel | Commits en el repositorio |
+
+## Enlaces de la Wiki
+
+- [Entregable](Entregable)
+- [Entregable 2](Entregable-2)
+- [Funcionalidades interesantes](Funcionalidades-interesantes)
+- [Pantallazos](Pantallazos)
 - [Usabilidad](Usabilidad)
+- [Guía de estilo de programación](Guía-de-estilo-de-programación)
+- [Reglas de programación](Reglas-de-programación)
 
 ## Repositorio
 [Repositorio de GitHub](https://github.com/cadasaso/cuchao-venta-carros-usados.git)
