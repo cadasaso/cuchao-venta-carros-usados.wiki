@@ -44,19 +44,15 @@ Para la segunda entrega, el proyecto CUCHAO fue ampliado con nuevos elementos t�
 
 | Requisito | Estado | Evidencia |
 |---|---|---|
-| Correcciones de la Entrega 1 | Completado | Se ajustó el proyecto con base en las observaciones recibidas |
-| Diagrama de clases actualizado | En proceso | [diagrama en proceso] |
-| Diagrama de arquitectura actualizado | En proceso | [diagrama en proceso] |
-| Dos idiomas ES/EN | Completado | Selector de idioma y archivos de internacionalización |
-| Pruebas unitarias | Completado | Pruebas en `carros/tests.py` |
-| Servicio JSON propio | Completado | Ruta `/api/carros-disponibles/` |
-| Consumo del servicio del equipo anterior | Completado | Ruta `/aliados/` y variable `PREVIOUS_TEAM_API_URL` |
-| Consumo de API externa | Completado | Ruta `/clima/` |
-| Inversión de dependencias | Completado | Abstracción de métodos de pago |
-| Docker | Completado | `Dockerfile` y `docker-compose.yml` |
-| GitHub Projects | Completado | Tareas de entrega y usabilidad gestionadas en el Project |
-| Usabilidad | Completado | Página de Usabilidad y validación de vistas principales |
-| Commits de integrantes | Completado | Evidencia en historial de commits del repositorio |
+| Diagrama de clases actualizado | Completado | Diagrama actualizado en la sección de diagramas |
+| Diagrama de arquitectura actualizado | Completado | Diagrama MVT/MVC actualizado |
+| Dos idiomas ES/EN | Completado | Selector ES/EN visible en la barra de navegación |
+| Pruebas unitarias | Completado | Ejecución con `docker compose exec web python manage.py test` |
+| Servicio JSON propio | Completado | Ruta `/api/buscar/?q=Mazda` |
+| Mensajes / Chat entre usuarios | Completado | Ruta `/chat/<carro_id>/<username>/` |
+| Consumo de API externa | Completado | Ruta `/api/generar-descripcion/` |
+| Inversión de dependencias | Completado | `PaymentProcessor` y procesadores concretos |
+| Docker | Completado | `Dockerfile`, `docker-compose.yml` y contenedores activos |
 
 ## Correcciones y mejoras aplicadas
 
@@ -93,29 +89,25 @@ Para la segunda entrega, el proyecto CUCHAO fue ampliado con nuevos elementos t�
 
 Ruta:
 
-`/api/carros-disponibles/`
+`/api/buscar/?q=Mazda`
 
-Este servicio expone información de los carros disponibles en formato JSON para que otro equipo pueda consumir información de CUCHAO desde su propia aplicación.
+Este servicio expone resultados de búsqueda de vehículos en formato JSON. Permite consultar información como identificador, título, precio, año, imagen y URL del vehículo.
 
-### Consumo del servicio del equipo anterior
-
-Ruta:
-
-`/aliados/`
-
-Esta vista consume información del servicio del equipo anterior mediante la variable de entorno:
-
-`PREVIOUS_TEAM_API_URL`
-
-Si el servicio externo no responde o la URL no está configurada, la aplicación maneja el caso de forma controlada sin romper la navegación del usuario.
-
-### API externa
+### Mensajes / Chat entre usuarios
 
 Ruta:
 
-`/clima/`
+`/chat/<carro_id>/<username>/`
 
-Esta vista consume un servicio externo para mostrar información climática, cumpliendo con el requisito de integrar una API de una compañía o servicio externo.
+La aplicación permite la comunicación entre usuarios mediante una vista de chat asociada a un vehículo. Esta funcionalidad facilita la interacción entre comprador y vendedor dentro de CUCHAO.
+
+### API externa / Generación de descripción
+
+Ruta:
+
+`/api/generar-descripcion/`
+
+La aplicación cuenta con una funcionalidad para generar descripciones automáticas de vehículos usando un servicio externo de inteligencia artificial.
 
 ## Inversión de dependencias
 
