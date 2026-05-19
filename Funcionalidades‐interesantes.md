@@ -1,6 +1,6 @@
 # Funcionalidades interesantes
 
-En esta página se documentan funcionalidades del proyecto CUCHAO diferentes a las operaciones tradicionales de crear, leer, editar y eliminar. Estas funcionalidades aportan valor al usuario final y también evidencian elementos técnicos implementados para la Entrega 2.
+En esta página se documentan funcionalidades del proyecto **CUCHAO** diferentes a las operaciones tradicionales de crear, leer, editar y eliminar. Estas funcionalidades aportan valor al usuario final y también evidencian elementos técnicos implementados para la Entrega 2.
 
 ---
 
@@ -14,9 +14,14 @@ Ruta:
 
 `/`
 
+Ruta JSON relacionada:
+
+`/api/buscar/?q=Mazda`
+
 Archivos relacionados:
 
 - `carros/views.py`
+- `carros/urls.py`
 - `templates/catalogo.html`
 
 Aporte:
@@ -29,7 +34,7 @@ Facilita que el usuario encuentre vehículos específicos sin revisar manualment
 
 Descripción:
 
-El sistema permite filtrar carros según características como precio, año, marca u otros criterios disponibles.
+El sistema permite filtrar carros según características como marca, categoría, transmisión, combustible, precio y año.
 
 Ruta:
 
@@ -51,6 +56,10 @@ Mejora la experiencia de exploración y permite encontrar opciones ajustadas a l
 Descripción:
 
 Los usuarios pueden guardar carros de interés para consultarlos posteriormente.
+
+Ruta:
+
+`/favorito/<carro_id>/`
 
 Modelo relacionado:
 
@@ -74,6 +83,10 @@ Descripción:
 
 Los usuarios pueden realizar ofertas sobre vehículos publicados.
 
+Ruta:
+
+`/ofertar/<carro_id>/`
+
 Modelo relacionado:
 
 - `Oferta`
@@ -90,11 +103,19 @@ Facilita la negociación entre comprador y vendedor dentro de la plataforma.
 
 ---
 
-## 5. Mensajes entre usuarios
+## 5. Mensajes / Chat entre usuarios
 
 Descripción:
 
 La aplicación permite comunicación entre usuarios para resolver dudas o negociar detalles de un vehículo.
+
+Rutas relacionadas:
+
+`/mensajes/`  
+`/mensaje/enviar/<carro_id>/`  
+`/chat/<carro_id>/<username>/`  
+`/api/chat/<carro_id>/<username>/enviar/`  
+`/api/chat/<carro_id>/<username>/poll/`
 
 Modelo relacionado:
 
@@ -108,7 +129,7 @@ Archivos relacionados:
 
 Aporte:
 
-Mejora la interacción entre comprador y vendedor.
+Mejora la interacción entre comprador y vendedor, permitiendo conversaciones asociadas a un carro específico.
 
 ---
 
@@ -117,6 +138,12 @@ Mejora la interacción entre comprador y vendedor.
 Descripción:
 
 El sistema maneja notificaciones para informar a los usuarios sobre eventos relevantes dentro de la aplicación.
+
+Rutas relacionadas:
+
+`/notificaciones/`  
+`/api/notificaciones/`  
+`/api/notificaciones/<notificacion_id>/leida/`
 
 Modelo relacionado:
 
@@ -138,7 +165,11 @@ Ayuda a que el usuario esté informado sobre compras, ofertas, mensajes u otros 
 
 Descripción:
 
-La aplicación permite registrar opiniones o calificaciones relacionadas con usuarios o vehículos, según la lógica implementada.
+La aplicación permite registrar opiniones o calificaciones relacionadas con usuarios vendedores.
+
+Ruta:
+
+`/perfil/<username>/resena/`
 
 Modelo relacionado:
 
@@ -152,7 +183,7 @@ Archivos relacionados:
 
 Aporte:
 
-Mejora la confianza dentro de la plataforma al permitir valorar experiencias.
+Mejora la confianza dentro de la plataforma al permitir valorar experiencias entre usuarios.
 
 ---
 
@@ -162,12 +193,20 @@ Descripción:
 
 El sistema permite realizar una compra simulada de un carro disponible, aplicando reglas de negocio para evitar inconsistencias.
 
+Rutas relacionadas:
+
+`/comprar/<carro_id>/`  
+`/procesar-compra/<carro_id>/`  
+`/compra-exitosa/<compra_id>/`  
+`/mis-compras/`
+
 Validaciones principales:
 
 - El carro debe estar disponible.
 - El comprador no puede ser el propietario del carro.
 - La compra se procesa desde una capa de servicios.
 - La operación se ejecuta de forma controlada para evitar inconsistencias.
+- El sistema genera un comprobante final de compra.
 
 Archivos relacionados:
 
@@ -190,25 +229,36 @@ El sistema implementa una abstracción para procesar pagos, permitiendo manejar 
 Elementos principales:
 
 - `PaymentProcessor`
-- `CashPaymentProcessor`
-- `PSEPaymentProcessor`
+- `CashProcessor`
+- `PSEProcessor`
+- `CardProcessor`
+- `FinanceProcessor`
 - `PaymentProcessorFactory`
 
 Aporte técnico:
 
-Cumple con el requisito de inversión de dependencias, ya que existe una interfaz/base y varias clases concretas.
+Cumple con el requisito de inversión de dependencias, ya que existe una interfaz/base y varias clases concretas para manejar diferentes métodos de pago.
 
 ---
 
-## 10. API JSON de carros disponibles
+## 10. API JSON propia de búsqueda de carros
 
 Descripción:
 
-La aplicación expone un servicio web propio en formato JSON para que otro equipo pueda consumir información relevante de CUCHAO.
+La aplicación expone un servicio web propio en formato JSON para consultar información de carros registrados en el sistema.
 
 Ruta:
 
-`/api/carros-disponibles/`
+`/api/buscar/?q=Mazda`
+
+Ejemplo de información retornada:
+
+- `id`
+- `titulo`
+- `precio`
+- `anio`
+- `imagen`
+- `url`
 
 Archivos relacionados:
 
@@ -217,55 +267,50 @@ Archivos relacionados:
 
 Aporte técnico:
 
-Cumple con el requisito de proveer un servicio JSON propio para ser consumido por otro equipo.
+Evidencia la implementación de un servicio JSON propio dentro del proyecto CUCHAO.
 
 ---
 
-## 11. Consumo del servicio del equipo anterior
+## 11. Comparación de carros
 
 Descripción:
 
-La aplicación cuenta con una vista que consume información del servicio JSON del equipo anterior.
+La aplicación permite comparar vehículos para revisar sus características de forma más clara.
 
 Ruta:
 
-`/aliados/`
-
-Variable de entorno:
-
-`PREVIOUS_TEAM_API_URL`
+`/comparar/`
 
 Archivos relacionados:
 
 - `carros/views.py`
-- `carros/external_services.py`
-- `templates/productos_aliados.html`
+- `templates/`
 
-Aporte técnico:
+Aporte:
 
-Cumple con el requisito de consumir el servicio del equipo precedente. Si la URL no está configurada o el servicio no responde, la aplicación maneja el caso de forma controlada.
+Ayuda al usuario a tomar mejores decisiones al comparar diferentes opciones de vehículos.
 
 ---
 
-## 12. Consumo de API externa - Clima
+## 12. Generación automática de descripción con API externa
 
 Descripción:
 
-La aplicación consume una API externa para mostrar información del clima.
+La aplicación cuenta con una funcionalidad para generar descripciones automáticas de vehículos usando una API externa de inteligencia artificial.
 
 Ruta:
 
-`/clima/`
+`/api/generar-descripcion/`
 
 Archivos relacionados:
 
 - `carros/views.py`
-- `carros/external_services.py`
-- `templates/clima.html`
+- `carros/urls.py`
+- `templates/`
 
 Aporte técnico:
 
-Cumple con el requisito de consumir un servicio externo de terceros y mostrar la información dentro de la aplicación.
+Evidencia el consumo de un servicio externo dentro de la aplicación.
 
 ---
 
@@ -274,6 +319,12 @@ Cumple con el requisito de consumir un servicio externo de terceros y mostrar la
 Descripción:
 
 La aplicación cuenta con soporte para dos idiomas: español e inglés.
+
+Elementos relacionados:
+
+- Selector de idioma ES/EN en la barra de navegación.
+- Configuración de idioma en Django.
+- Textos preparados para internacionalización.
 
 Archivos relacionados:
 
@@ -284,11 +335,59 @@ Archivos relacionados:
 
 Aporte:
 
-Permite que el usuario cambie el idioma visible de la interfaz.
+Permite que el usuario cambie el idioma visible de la interfaz y evita depender únicamente de textos quemados.
 
 ---
 
-## 14. Pruebas unitarias
+## 14. Modo claro / oscuro
+
+Descripción:
+
+La aplicación permite cambiar el tema visual entre modo claro y modo oscuro.
+
+Ruta relacionada:
+
+`/toggle-tema/`
+
+Archivos relacionados:
+
+- `carros/views.py`
+- `templates/base.html`
+- `static/`
+
+Aporte:
+
+Mejora la experiencia visual del usuario y permite personalizar la interfaz.
+
+---
+
+## 15. Historial de visualización
+
+Descripción:
+
+La aplicación registra carros vistos por el usuario, permitiendo mantener un historial de navegación.
+
+Ruta:
+
+`/historial/`
+
+Modelo relacionado:
+
+- `HistorialVista`
+
+Archivos relacionados:
+
+- `carros/models.py`
+- `carros/views.py`
+- `templates/`
+
+Aporte:
+
+Permite al usuario volver a consultar vehículos revisados anteriormente.
+
+---
+
+## 16. Pruebas unitarias
 
 Descripción:
 
@@ -297,10 +396,9 @@ El proyecto cuenta con pruebas unitarias para validar funcionalidades críticas.
 Se prueban elementos como:
 
 - Flujo de compra.
-- API JSON de carros disponibles.
-- Vista de aliados.
-- Vista de clima.
 - Validaciones de negocio.
+- Servicio JSON propio.
+- Funcionalidades principales del sistema.
 
 Comando usado:
 
