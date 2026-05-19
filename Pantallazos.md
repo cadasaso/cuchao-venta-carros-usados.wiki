@@ -171,3 +171,13 @@ Comando usado:
 
 ```bash
 docker compose exec web python manage.py test
+```
+---
+
+## 11. Ejecución con Docker
+
+Comandos usados:
+
+```bash
+docker compose up -d --build
+docker compose ps
