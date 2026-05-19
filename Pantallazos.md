@@ -41,7 +41,7 @@ Vista principal del sistema. Permite visualizar los carros disponibles, consulta
 
 Evidencia:
 
-<img width="1920" height="1032" alt="Catálogo de vehículos" src="https://github.com/user-attachments/assets/49377126-d5d2-4260-bf04-8bf95df3fd6f" />
+
 
 ---
 
@@ -57,7 +57,7 @@ Vista que permite a los usuarios autenticarse en el sistema para acceder a funci
 
 Evidencia:
 
-<img width="1920" height="1032" alt="Login" src="https://github.com/user-attachments/assets/b5f344ad-4fec-4828-bd93-9e6497b6a2e5" />
+
 
 ---
 
@@ -73,7 +73,7 @@ Vista que permite crear una cuenta de usuario dentro de la plataforma CUCHAO.
 
 Evidencia:
 
-<img width="1920" height="1032" alt="Registro" src="https://github.com/user-attachments/assets/5dfc2d4c-b771-4995-a57c-6c5a95d347d6" />
+
 
 ---
 
@@ -89,7 +89,7 @@ Panel administrativo de Django utilizado para gestionar la información principa
 
 Evidencia:
 
-<img width="1920" height="1032" alt="Panel de administración" src="https://github.com/user-attachments/assets/a13f5cf4-b668-4f28-90da-bc8495941b1e" />
+
 
 ---
 
@@ -101,9 +101,7 @@ Vista donde el usuario realiza una compra simulada de un vehículo disponible, s
 
 Evidencia:
 
-<img width="1920" height="1032" alt="Compra" src="https://github.com/user-attachments/assets/794290cf-06a1-4361-b98e-2e7935fd723a" />
 
-<img width="1920" height="1032" alt="Comprobante de compra" src="https://github.com/user-attachments/assets/d7fa6056-9910-4c3e-bb78-df14e2660a59" />
 
 ---
 
